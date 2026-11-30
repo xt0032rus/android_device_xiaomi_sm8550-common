@@ -6,3 +6,8 @@ vendor_public_prop(vendor_thermal_normal_prop)
 
 # Mlipay
 vendor_public_prop(vendor_payment_security_prop)
+
+vendor_internal_prop(vendor_oem_prop)
+vendor_internal_prop(vendor_thermal_bcl_prop)
+
+vendor_public_prop(vendor_bt_a2dp_offload_prop)
