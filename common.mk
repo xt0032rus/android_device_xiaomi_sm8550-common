@@ -8,7 +8,12 @@
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
 # Setup dalvik vm configs
-$(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
+# Both fuxi variants use the stock 8GB Dalvik heap profile. Stock
+# OS3.0.307.0 uses the 8GB values (256m heap growth limit, 0.5 target
+# utilization, 32m max free) even on the 12GB variant. The 12GB profile
+# (512m heap, USAP pool, 512m JIT cache, 100MB vdex madvise) is too
+# aggressive for the 8GB variant and causes extra reclaim and ANRs.
+$(call inherit-product, frameworks/native/build/phone-xhdpi-8192-dalvik-heap.mk)
 
 # Enable project quotas and casefolding for emulated storage without sdcardfs
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
@@ -130,6 +135,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/camerax-vendor-extensions.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/camerax-vendor-extensions.xml
 
+# Codec2
+PRODUCT_PACKAGES += \
+    libqti_c2_store_abi_check
+
 # Display
 PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@4.0-impl-qti-display \
@@ -158,6 +167,7 @@ PRODUCT_PACKAGES += \
     FrameworkResOverlayUdfps
 
 PRODUCT_VENDOR_PROPERTIES += \
+    persist.vendor.fingerprint.type=udfps_optical \
     ro.vendor.sensors.xiaomi.udfps=true
 endif
 

@@ -6,6 +6,7 @@
 
 import /vendor/etc/init/hw/init.batterysecret.rc
 import /vendor/etc/init/hw/init.mi_thermald.rc
+import /vendor/etc/init/vendor.xiaomi.hardware.micharge@1.0-service.rc
 
 on early-boot
     # Modem
@@ -57,7 +58,17 @@ on boot
     chmod 0664 /sys/devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_param
 
     # Thermal
-    chown system system /sys/class/thermal/thermal_message/sconfig
+    # mi_thermald drops fsuid to system; keep root ownership and group-write
+    chown root system /sys/class/thermal/thermal_message/sconfig
+    chown root system /sys/class/thermal/thermal_message/boost
+    chown root system /sys/class/thermal/thermal_message/screen_state
+    chown root system /sys/class/thermal/thermal_message/temp_state
+    chown root system /sys/class/thermal/thermal_message/cpu_limits
+    chmod 0664 /sys/class/thermal/thermal_message/sconfig
+    chmod 0664 /sys/class/thermal/thermal_message/boost
+    chmod 0664 /sys/class/thermal/thermal_message/screen_state
+    chmod 0664 /sys/class/thermal/thermal_message/temp_state
+    chmod 0664 /sys/class/thermal/thermal_message/cpu_limits
     chown system system /sys/class/thermal/thermal_message/balance_mode
     chown cameraserver cameraserver /sys/class/thermal/thermal_message/torch_real_level
     chown cameraserver cameraserver /sys/class/thermal/thermal_message/flash_state
@@ -137,6 +148,9 @@ on init
     mkdir /dev/cpuset/small-window
     mkdir /dev/cpuctl/small-window
 
+    # MGLRU: enable core + mm_walk + nonleaf_young (Android 14+ default)
+    write /sys/kernel/mm/lru_gen/enabled 7
+
 on fs
     mkdir /dev/logfs 0771 system system
     mount vfat /dev/block/bootdevice/by-name/logfs /dev/logfs noatime umask=006,uid=1000,gid=1000
@@ -179,6 +193,9 @@ on post-fs-data
     # Thermal
     mkdir /data/vendor/thermal 0771 root system
     mkdir /data/vendor/thermal/config 0771 root system
+    chown root system /data/vendor/thermal /data/vendor/thermal/config
+    chmod 0771 /data/vendor/thermal /data/vendor/thermal/config
+    restorecon_recursive /data/vendor/thermal
 
     # add torch node for cit && mmi
     chown system system /sys/class/leds/led:torch_0/brightness
@@ -220,16 +237,18 @@ on post-fs-data
     #QCC mode configuration
     setprop vendor.qti.qcc.oper.mode 3
 
+    # WLAN SSR
+    write /sys/kernel/cnss/recovery 3
+
 on property:sys.boot_completed=1
     write /dev/kmsg "start qrtr-lookup after Boot completed "
     start qrtr-lookup
 
-    # for online boot cpu
-    wait /sys/class/thermal/thermal_message/boot_complete
-    write /sys/class/thermal/thermal_message/boot_complete 2
+    # Our kernel's thermal_message driver has no boot_complete attribute,
+    # so there is nothing to wait for or write here.
 
-    # Set thermal mode to mgame
-    write /sys/devices/virtual/thermal/thermal_message/sconfig 19
+    # Use the normal thermal profile (was 19/mgame): no games on this device
+    write /sys/devices/virtual/thermal/thermal_message/sconfig 0
 
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1
@@ -290,3 +309,18 @@ service vendor.sensors-hal-multihal /vendor/bin/hw/android.hardware.sensors-serv
     capabilities BLOCK_SUSPEND
     rlimit rtprio 10 10
     socket audio_us_socket_1 seqpacket 0666 system system
+
+# The stock supplicant service runs with -dd (maximum debug logging).
+# Override it here instead of carrying a forked wpa_supplicant.
+service wpa_supplicant /vendor/bin/hw/wpa_supplicant \
+    -O/data/vendor/wifi/wpa/sockets \
+    -g@android:wpa_wlan0
+    override
+    interface aidl android.hardware.wifi.supplicant.ISupplicant/default
+    class main
+    socket wpa_wlan0 dgram 660 wifi wifi
+    user wifi
+    group wifi net_raw net_admin
+    capabilities NET_RAW NET_ADMIN
+    disabled
+    oneshot

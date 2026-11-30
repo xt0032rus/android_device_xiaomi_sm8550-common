@@ -22,16 +22,14 @@ ro.vendor.audio.soundtrigger.xiaomievent=1
 ro.vendor.audio.soundtrigger=sva
 
 # Camera
-ro.vendor.camera.interpolation.mialgo.support=true
 ro.camerax.extensions.enabled=true
 
 # Display
-debug.sf.set_idle_timer_ms=1100
 persist.vendor.dc_backlight.enable=false
 persist.vendor.dc_backlight.threshold=0
 ro.vendor.all_modes.colorpick_adjust=true
 ro.vendor.bcbc.enable=true
-ro.vendor.cabc.enable=fasle
+ro.vendor.cabc.enable=false
 ro.vendor.colorpick_adjust=true
 ro.vendor.dfps.enable=false
 ro.vendor.display.ai_disp.enable=true
@@ -58,7 +56,6 @@ ro.vendor.whitepoint_calibration_enable=false
 ro.vendor.xiaomi.bl.poll=true
 sys.displayfeature.entry.enable=true
 sys.displayfeature_hidl=true
-vendor.display.disable_stc_dimming=1
 vendor.display.enable_fb_scaling=1
 vendor.display.force_tonemapping=1
 vendor.display.use_layer_ext=0
