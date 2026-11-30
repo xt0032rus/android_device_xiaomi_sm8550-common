@@ -196,7 +196,7 @@ DEVICE_MANIFEST_FILE := \
     vendor/xiaomi/sm8550-common/proprietary/vendor/etc/vintf/manifest/vendor.xiaomi.hardware.micharge@1.0.xml
 
 # Vendor security patch
-VENDOR_SECURITY_PATCH := 2026-08-01
+VENDOR_SECURITY_PATCH := 2026-10-01
 
 # Verified Boot
 BOARD_AVB_ENABLE := true

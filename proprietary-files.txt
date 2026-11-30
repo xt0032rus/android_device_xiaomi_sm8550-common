@@ -1,5 +1,5 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from Xiaomi 13 Pro (OS3.0.312.0.WMBCNXM).
+## are from Xiaomi 13 (OS3.0.310.0.WMCCNXM).
 
 # ACDBs
 vendor/etc/acdbdata/ffv_models/ffv__5.0.1_0.1__3.0.0_0.0__eai_2.10_enpu3.pmd
@@ -723,7 +723,7 @@ vendor/etc/permissions/vendor.qti.hardware.factory.xml
 vendor/lib64/vendor.qti.hardware.factory@1.0.so
 vendor/lib64/vendor.qti.hardware.factory@1.1.so
 
-# MiCharge HAL (stock OS3.0.307.0). The VINTF fragment stays in
+# MiCharge HAL (stock OS3.0.310.0). The VINTF fragment stays in
 # DEVICE_MANIFEST_FILE; installing it as a vendor fragment duplicates the
 # HAL in the merged manifest and fails checkvintf.
 vendor/bin/hw/vendor.xiaomi.hardware.micharge@1.0-service

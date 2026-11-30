@@ -9,7 +9,7 @@ $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
 # Setup dalvik vm configs
 # Both fuxi variants use the stock 8GB Dalvik heap profile. Stock
-# OS3.0.307.0 uses the 8GB values (256m heap growth limit, 0.5 target
+# OS3.0.310.0 uses the 8GB values (256m heap growth limit, 0.5 target
 # utilization, 32m max free) even on the 12GB variant. The 12GB profile
 # (512m heap, USAP pool, 512m JIT cache, 100MB vdex madvise) is too
 # aggressive for the 8GB variant and causes extra reclaim and ANRs.
