@@ -10,3 +10,8 @@ bluetooth.auto_connect_profiles.enabled=true
 bluetooth.profile.bap.unicast.server.enabled=true
 bluetooth.profile.tbs.server.enabled=true
 bluetooth.profile.vc.server.enabled=true
+
+# Remote Key Provisioning (stock OS3.0.310)
+remote_provisioning.enable_rkpd=true
+remote_provisioning.hostname=remoteprovisioning.googleapis.com
+remote_provisioning.strongbox.rkp_only=true
