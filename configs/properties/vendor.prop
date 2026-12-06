@@ -124,6 +124,7 @@ vendor.gatekeeper.disable_spu=true
 
 # Graphics
 debug.egl.hw=0
+debug.renderengine.backend=skiavkthreaded
 debug.sf.auto_latch_unsignaled=0
 debug.sf.early.app.duration=13666666
 debug.sf.early.sf.duration=10500000

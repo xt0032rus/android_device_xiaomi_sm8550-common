@@ -10,8 +10,6 @@ init_daemon_domain(hal_micharge_default)
 hal_client_domain(system_server, hal_micharge)
 hal_client_domain(system_app, hal_micharge)
 
-allow hal_micharge_default sysfs:dir r_dir_perms;
-allow hal_micharge_default sysfs:file rw_file_perms;
 allow hal_micharge_default sysfs_batteryinfo:dir r_dir_perms;
 allow hal_micharge_default sysfs_batteryinfo:file rw_file_perms;
 allow hal_micharge_default sysfs_batteryinfo:lnk_file r_file_perms;

@@ -177,7 +177,6 @@ odm/etc/vintf/manifest/vendor.qti.camera.postproc-impl.xml
 odm/etc/vintf/manifest/vendor.qti.camera.provider.xml
 vendor/etc/camera/placeholder_camera.txt
 vendor/etc/init/init.hwinfo.rc
-vendor/etc/init/qvrd_vndr.rc
 vendor/etc/permissions/camera_extensions.xml
 vendor/etc/seccomp_policy/qvr@2.0.policy
 vendor/framework/androidx.camera.extensions.impl.jar
@@ -452,7 +451,6 @@ vendor/bin/xtra-daemon
 vendor/bin/xtwifi-client
 vendor/etc/init/init.vendor.ins.rc
 vendor/etc/init/loc-launcher.rc
-vendor/etc/init/vendor.qsap.location.rc
 vendor/etc/init/vendor.qsap.qapeservice.rc
 vendor/etc/seccomp_policy/gnss@2.0-base.policy
 vendor/etc/seccomp_policy/gnss@2.0-edgnss-daemon.policy
@@ -675,9 +673,6 @@ vendor/lib64/vendor.qti.ims.rcsuce@1.2.so
 vendor/lib64/vendor.qti.imsrtpservice@3.0.so;MODULE_SUFFIX=-vendor
 vendor/lib64/vendor.qti.imsrtpservice@3.1-service-Impl.so
 vendor/lib64/vendor.qti.imsrtpservice@3.1.so;MODULE_SUFFIX=-vendor
-
-# IR
-odm/lib64/hw/consumerir.qcom.so
 
 # IRQ balance
 vendor/bin/msm_irqbalance
@@ -938,7 +933,9 @@ system_ext/etc/qspa/qspa_default.rc
 
 # RIL (Esim hooking) - from fuxi OS2.0.200.7.VMCCNXM
 system_ext/framework/mirilhook.jar|1eef4d279b1180ae5ea4095a20ebd18891a9dae5
-system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk|cdbd5157e63394d1ce96630f88de5186f9d821d9
+
+# RIL - from fuxi OS3.0.310.0.WMCCNXM
+system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk|d26f1d07b7fa50f838feb323833926a27254dd3f
 
 # RIL
 system_ext/app/QtiTelephonyService/QtiTelephonyService.apk

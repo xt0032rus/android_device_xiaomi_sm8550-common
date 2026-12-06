@@ -620,3 +620,6 @@ subsystem mem_buf_vm
 
 # IPA Events
 /dev/ipa_events         0660   radio      radio
+
+# Consumer IR transmitter
+/dev/lirc0 0600 system system
