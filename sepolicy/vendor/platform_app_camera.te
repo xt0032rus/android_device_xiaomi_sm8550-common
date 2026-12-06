@@ -29,6 +29,8 @@ hal_client_domain(platform_app_36, vendor_hal_dspmanager)
 dontaudit hal_camera_default shell_data_file:dir search;
 
 # Stock OS3.0.310 allowed the targetSdk 33 camera domain to open the secure
-# ADSP device. MiuiCamera targets 36, so grant the equivalent access to the
-# versioned platform app domain.
-allow platform_app_36 vendor_xdsp_device:chr_file { ioctl read open };
+# ADSP device directly. The sm8550 Qualcomm sepolicy neverallow does not
+# include platform apps in its vendor_xdsp_device exception list, so the
+# equivalent targetSdk 36 rule cannot be added without patching that
+# upstream policy. Keep the camera access through the vendor camera HALs.
+# allow platform_app_36 vendor_xdsp_device:chr_file { ioctl read open };
