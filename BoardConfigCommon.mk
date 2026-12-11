@@ -59,7 +59,9 @@ BOARD_KERNEL_PAGESIZE    := 4096
 
 BOARD_KERNEL_CMDLINE := \
     mtdoops.fingerprint=$(LINEAGE_VERSION) \
-    swinfo.fingerprint=$(LINEAGE_VERSION)
+    swinfo.fingerprint=$(LINEAGE_VERSION) \
+    rcu_nocbs=0-7 \
+    rcutree.enable_rcu_lazy=1
 
 BOARD_BOOTCONFIG := \
     androidboot.console=ttyMSM0 \
