@@ -11,11 +11,6 @@ bluetooth.profile.bap.unicast.server.enabled=true
 bluetooth.profile.tbs.server.enabled=true
 bluetooth.profile.vc.server.enabled=true
 
-# Remote Key Provisioning (stock OS3.0.310)
-remote_provisioning.enable_rkpd=true
-remote_provisioning.hostname=remoteprovisioning.googleapis.com
-remote_provisioning.strongbox.rkp_only=true
-
 # Radio (stock OS3.0.310)
 persist.vendor.radio.hidl_dev_service=true
 ro.vendor.radio.5g=3
