@@ -37,6 +37,9 @@ media.settings.xml?=/odm/etc/media_profiles_kalama.xml
 ril.subscription.types=NV,RUIM
 rild.libpath=/vendor/lib64/libril-qc-hal-qmi.so
 
+# Power
+suspend.disable_sync_on_suspend=true
+
 # Debug overhead reduction
 debug.stagefright.rtp=false
 debug.stagefright.fps=false
