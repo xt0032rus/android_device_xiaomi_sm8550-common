@@ -56,7 +56,6 @@ ro.vendor.whitepoint_calibration_enable=false
 ro.vendor.xiaomi.bl.poll=true
 sys.displayfeature.entry.enable=true
 sys.displayfeature_hidl=true
-vendor.display.enable_fb_scaling=1
 vendor.display.force_tonemapping=1
 vendor.display.use_layer_ext=0
 
