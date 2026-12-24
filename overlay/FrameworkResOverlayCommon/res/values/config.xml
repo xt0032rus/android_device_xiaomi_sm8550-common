@@ -54,11 +54,11 @@
         <item>270</item> <!-- expert_transition -->
     </integer-array>
     <integer-array name="config_displayCompositionColorSpaces">
-        <item>0</item> <!-- COLOR_MODE_DEFAULT -->
-        <item>9</item> <!-- COLOR_MODE_DISPLAY_P3 -->
-        <item>0</item> <!-- COLOR_MODE_DEFAULT -->
         <item>7</item> <!-- COLOR_MODE_SRGB -->
         <item>9</item> <!-- COLOR_MODE_DISPLAY_P3 -->
+        <item>7</item> <!-- COLOR_MODE_SRGB -->
+        <item>7</item> <!-- COLOR_MODE_SRGB -->
+        <item>7</item> <!-- COLOR_MODE_SRGB -->
         <item>9</item> <!-- COLOR_MODE_DISPLAY_P3 -->
     </integer-array>
 
