@@ -254,7 +254,12 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/keylayout/uinput-goodix.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/uinput-goodix.kl
 
 # Lineage Health
-$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
+# Use the firmware's navigation mode (charge_bypass) instead of input_suspend:
+# it keeps the USB input on while charging is held.
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/qcom-battery/charge_bypass)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,true)
 
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default

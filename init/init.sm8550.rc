@@ -119,9 +119,9 @@ on boot
 
     # Charger
     wait /sys/class/qcom-battery
-    chown system system /sys/class/qcom-battery/input_suspend
+    chown system system /sys/class/qcom-battery/charge_bypass
     chown system system /sys/class/qcom-battery/reverse_chg_mode
-    chmod 0644 /sys/class/qcom-battery/input_suspend
+    chmod 0644 /sys/class/qcom-battery/charge_bypass
     chmod 0644 /sys/class/qcom-battery/reverse_chg_mode
 
 on post-fs-data
