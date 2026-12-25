@@ -1,0 +1,11 @@
+# Perf HAL reads WALT stats and thermal data.
+allow vendor_hal_perf_default proc_walt:dir search;
+allow vendor_hal_perf_default proc_walt:file rw_file_perms;
+allow vendor_hal_perf_default thermal_data_file:dir r_dir_perms;
+allow vendor_hal_perf_default thermal_data_file:file r_file_perms;
+
+# HWC passes its tid to perf HAL through IPerf; perf HAL walks the
+# composer's /proc entries and adjusts its scheduler parameters.
+allow vendor_hal_perf_default hal_graphics_composer_default:dir r_dir_perms;
+allow vendor_hal_perf_default hal_graphics_composer_default:file rw_file_perms;
+allow vendor_hal_perf_default hal_graphics_composer_default:process { getsched setsched };
